@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://77vy0mwpxqft"]
+
+[ext_resource type="Script" uid="uid://bw7ytrkmu6c4g" path="res://player.gd" id="1_ig7tw"]
+[ext_resource type="Script" uid="uid://cqm0vii5psfai" path="res://dungeon.gd" id="2_0xm2m"]
+[ext_resource type="Script" uid="uid://dwtmbnm3uom1t" path="res://game.gd" id="3_h2yge"]
+[ext_resource type="Script" uid="uid://0hjfnk8dhk7j" path="res://ui.gd" id="4_1bvp3"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_0xm2m"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_h2yge"]
+
+[node name="MAIN" type="Node3D" unique_id=1375564533]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1686697029]
+transform = Transform3D(1, 0, 0, 0, 0.70710677, 0.70710677, 0, -0.70710677, 0.70710677, 0, 0, 0)
+
+[node name="Player" type="CharacterBody3D" parent="." unique_id=883517560]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+script = ExtResource("1_ig7tw")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Player" unique_id=1548790903]
+visible = false
+mesh = SubResource("BoxMesh_0xm2m")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=364049798]
+shape = SubResource("BoxShape3D_h2yge")
+
+[node name="Camera3D" type="Camera3D" parent="Player" unique_id=1261191343]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+
+[node name="Dungeon" type="Node3D" parent="." unique_id=670916812]
+script = ExtResource("2_0xm2m")
+
+[node name="Game" type="Node3D" parent="." unique_id=602267389]
+script = ExtResource("3_h2yge")
+
+[node name="ui" type="CanvasLayer" parent="." unique_id=975281432]
+script = ExtResource("4_1bvp3")
